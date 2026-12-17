@@ -95,8 +95,9 @@ Perform all the following steps on each of `controlplane`, `node01` and `node02`
     }
     ```
 
-1.  Configure `crictl` in case we need it to examine running containers
+1.  Install and configure `crictl` in case we need it to examine running containers
     ```bash
+    sudo apt-get install -y cri-tools
     sudo crictl config \
         --set runtime-endpoint=unix:///run/containerd/containerd.sock \
         --set image-endpoint=unix:///run/containerd/containerd.sock
